@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RB Consulting Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0a1628;--navy2:#112240;--navy3:#1a3a6b;--blue:#234d8f;--blue-light:#2e6dc4;--accent:#c9a84c;--accent2:#e0b85a;--white:#ffffff;--off-white:#f5f7fa;--gray:#8a9ab5;--gray-light:#e8edf5;--text:#1a2a40;--text2:#4a5a70;--border:rgba(10,22,40,0.08);--shadow:0 4px 30px rgba(10,22,40,0.1);--shadow-lg:0 20px 60px rgba(10,22,40,0.15);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+    ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--off-white);}::-webkit-scrollbar-thumb{background:var(--navy3);border-radius:3px;}
+    /* NAVBAR */
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s;}
+    nav.scrolled{height:62px;box-shadow:var(--shadow);}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .nav-logo-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;letter-spacing:-0.5px;}
+    .nav-logo-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--navy);letter-spacing:0.5px;line-height:1.2;}
+    .nav-logo-sub{font-size:10px;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;}
+    .nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+    .nav-links a{padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text2);transition:all 0.2s;}
+    .nav-links a:hover{color:var(--navy);background:var(--off-white);}
+    .nav-links a.active{color:var(--navy3);font-weight:600;}
+    .nav-cta{background:linear-gradient(135deg,var(--navy),var(--blue));color:var(--white)!important;padding:10px 22px!important;border-radius:8px!important;box-shadow:0 4px 15px rgba(10,22,40,0.25);}
+    .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,22,40,0.3)!important;background:var(--navy)!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all 0.3s;}
+    /* HERO */
+    #accueil{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 40%,var(--navy3) 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px;}
+    .hero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(201,168,76,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(35,77,143,0.3) 0%,transparent 50%);}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;}
+    .hero-container{max-width:1200px;margin:0 auto;padding:80px 5%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:30px;padding:6px 16px;font-size:11px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:24px;animation:fadeUp 0.8s ease both;}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,62px);font-weight:600;color:var(--white);line-height:1.1;margin-bottom:20px;animation:fadeUp 0.8s ease 0.1s both;}
+    .hero-title span{color:var(--accent);display:block;}
+    .hero-subtitle{font-size:16px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:40px;max-width:460px;animation:fadeUp 0.8s ease 0.2s both;}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}
+    .btn-primary{padding:14px 32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 20px rgba(201,168,76,0.35);letter-spacing:0.3px;display:inline-flex;align-items:center;gap:8px;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.45);}
+    .btn-outline{padding:14px 32px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.25);color:var(--white);font-weight:500;font-size:14px;text-decoration:none;background:transparent;cursor:pointer;transition:all 0.3s;}
+    .btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4);}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.1);animation:fadeUp 0.8s ease 0.4s both;}
+    .stat-number{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--accent);line-height:1;}
+    .stat-label{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.5px;margin-top:5px;}
+    .hero-visual{position:relative;animation:fadeRight 1s ease 0.3s both;}
+    .hero-card-main{background:rgba(255,255,255,0.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:32px;}
+    .hero-card-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:20px;font-weight:600;}
+    .hero-services-list{list-style:none;}
+    .hero-services-list li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.8);font-size:14px;transition:all 0.2s;}
+    .hero-services-list li:last-child{border-bottom:none;}
+    .hero-services-list li:hover{color:var(--white);padding-left:4px;}
+    .svc-icon{width:36px;height:36px;border-radius:8px;background:rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent);flex-shrink:0;}
+    .hero-card-float{position:absolute;bottom:-20px;right:-20px;background:var(--white);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;animation:float 3s ease-in-out infinite;}
+    .float-icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--accent);}
+    .float-label{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+    .float-val{font-size:18px;font-weight:700;color:var(--navy);font-family:'Cormorant Garamond',serif;}
+    /* SECTIONS */
+    section{padding:100px 5%;}
+    .section-container{max-width:1200px;margin:0 auto;}
+    .section-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,22,40,0.06);border:1px solid rgba(10,22,40,0.1);border-radius:30px;padding:5px 14px;font-size:10px;color:var(--navy3);letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:16px;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);font-weight:600;color:var(--navy);line-height:1.15;margin-bottom:16px;}
+    .section-title span{color:var(--blue-light);}
+    .section-desc{font-size:16px;color:var(--text2);line-height:1.7;max-width:580px;}
+    .divider{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin:20px 0;}
+    /* AVANT PROPOS */
+    #avant-propos{background:var(--off-white);}
+    .ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .ap-img-main{width:100%;aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+    .ap-img-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 30% 40%,rgba(201,168,76,0.15) 0%,transparent 60%);}
+    .ap-img-content{position:relative;text-align:center;padding:40px;}
+    .ap-img-icon{font-size:64px;color:var(--accent);margin-bottom:20px;display:block;opacity:0.9;}
+    .ap-img-quote{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);line-height:1.5;font-style:italic;}
+    .ap-float{position:absolute;bottom:-24px;right:-24px;background:var(--white);border-radius:14px;padding:18px 22px;box-shadow:var(--shadow-lg);border-left:4px solid var(--accent);}
+    .ap-float-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--navy);}
+    .ap-float-text{font-size:12px;color:var(--text2);margin-top:2px;}
+    .ap-values{display:flex;flex-direction:column;gap:24px;margin-top:40px;}
+    .ap-value{display:flex;gap:16px;align-items:flex-start;}
+    .ap-value-icon{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--accent);}
+    .ap-value-title{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px;}
+    .ap-value-desc{font-size:13.5px;color:var(--text2);line-height:1.6;}
+    /* SERVICES */
+    #services{background:var(--white);}
+    .services-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:40px;}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+    .service-card{background:var(--off-white);border:1px solid var(--border);border-radius:20px;padding:36px;transition:all 0.35s;position:relative;overflow:hidden;cursor:default;}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--blue-light));transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease;}
+    .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent;background:var(--white);}
+    .service-card:hover::before{transform:scaleX(1);}
+    .service-card-icon{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin-bottom:22px;box-shadow:0 8px 20px rgba(10,22,40,0.2);}
+    .service-card-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:12px;}
+    .service-card-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+    .service-card-items{list-style:none;margin-bottom:28px;}
+    .service-card-items li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text2);padding:5px 0;}
+    .service-card-items li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+    .service-card-link{display:inline-flex;align-items:center;gap:8px;color:var(--navy3);font-size:13px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:8px;border:1.5px solid rgba(10,22,40,0.15);transition:all 0.2s;}
+    .service-card-link:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+    .service-card.featured{background:linear-gradient(135deg,var(--navy),var(--navy2));border-color:transparent;}
+    .service-card.featured .service-card-title,.service-card.featured .service-card-desc,.service-card.featured .service-card-items li{color:rgba(255,255,255,0.85);}
+    .service-card.featured .service-card-icon{background:rgba(201,168,76,0.15);box-shadow:none;}
+    .service-card.featured .service-card-link{color:var(--accent);border-color:rgba(201,168,76,0.3);}
+    .service-card.featured .service-card-link:hover{background:var(--accent);color:var(--navy);border-color:var(--accent);}
+    /* FORMULAIRE */
+    #formulaire{background:var(--off-white);position:relative;overflow:hidden;}
+    .form-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 90% 10%,rgba(35,77,143,0.06) 0%,transparent 50%),radial-gradient(circle at 10% 90%,rgba(201,168,76,0.05) 0%,transparent 50%);}
+    .form-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;position:relative;}
+    .form-left{position:sticky;top:100px;}
+    .form-contact-cards{display:flex;flex-direction:column;gap:16px;margin-top:40px;}
+    .contact-card{background:var(--white);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 12px rgba(10,22,40,0.06);border:1px solid var(--border);}
+    .contact-card-icon{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--accent);}
+    .contact-card-label{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+    .contact-card-value{font-size:14px;font-weight:500;color:var(--navy);}
+    .form-right{background:var(--white);border-radius:24px;padding:48px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+    .form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+    .form-subtitle{font-size:14px;color:var(--text2);margin-bottom:32px;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .form-group{display:flex;flex-direction:column;gap:7px;}
+    .form-group.full{grid-column:1/-1;}
+    .form-label{font-size:11px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;}
+    .form-input,.form-select,.form-textarea{padding:13px 16px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:all 0.25s;width:100%;}
+    .form-input::placeholder,.form-textarea::placeholder{color:#aab5c5;}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--navy3);background:var(--white);box-shadow:0 0 0 3px rgba(26,58,107,0.08);}
+    .form-select{appearance:none;cursor:pointer;}
+    .form-textarea{resize:vertical;min-height:110px;}
+    .form-submit{width:100%;padding:16px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--navy),var(--blue));color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.5px;transition:all 0.3s;margin-top:8px;box-shadow:0 8px 25px rgba(10,22,40,0.25);display:flex;align-items:center;justify-content:center;gap:10px;}
+    .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(10,22,40,0.35);}
+    .form-success{display:none;text-align:center;padding:40px 20px;}
+    .form-success-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#00c851,#007e33);display:flex;align-items:center;justify-content:center;font-size:32px;color:white;margin:0 auto 20px;box-shadow:0 8px 25px rgba(0,200,81,0.3);}
+    .form-success-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--navy);margin-bottom:10px;}
+    .form-success-text{font-size:14px;color:var(--text2);line-height:1.6;}
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:80px 5% 40px;}
+    .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,0.08);}
+    .footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+    .footer-logo-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:18px;font-weight:700;font-family:'Cormorant Garamond',serif;}
+    .footer-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--white);}
+    .footer-logo-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1.5px;text-transform:uppercase;}
+    .footer-desc{font-size:13.5px;line-height:1.7;margin-bottom:28px;color:rgba(255,255,255,0.55);}
+    .footer-socials{display:flex;gap:10px;}
+    .social-link{width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:14px;text-decoration:none;transition:all 0.2s;}
+    .social-link:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.3);color:var(--accent);}
+    .footer-col h4{font-size:12px;font-weight:700;color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .footer-links a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13.5px;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--accent);}
+    .footer-contact-items{display:flex;flex-direction:column;gap:12px;}
+    .footer-contact-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.55);}
+    .footer-contact-item i{color:var(--accent);margin-top:2px;font-size:12px;flex-shrink:0;}
+    .footer-bottom{max-width:1200px;margin:0 auto;padding-top:32px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,0.35);}
+    .footer-bottom-links{display:flex;gap:20px;}
+    .footer-bottom-links a{color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s;}
+    .footer-bottom-links a:hover{color:var(--accent);}
+    /* SCROLL TOP */
+    .scroll-top{position:fixed;bottom:30px;right:30px;z-index:999;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;color:var(--white);font-size:16px;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(20px);transition:all 0.3s;border:none;pointer-events:none;}
+    .scroll-top.visible{opacity:1;transform:translateY(0);pointer-events:all;}
+    .scroll-top:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .nav-links{display:none;}.hamburger{display:flex;}
+      .nav-mobile{position:fixed;inset:0;z-index:999;background:var(--white);padding:90px 5% 40px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform 0.35s ease;}
+      .nav-mobile.open{transform:translateX(0);}
+      .nav-mobile a{padding:14px 16px;border-radius:10px;font-size:16px;color:var(--text);text-decoration:none;font-weight:500;border-bottom:1px solid var(--border);}
+      .hero-container{grid-template-columns:1fr;gap:50px;padding:60px 4%;}
+      .hero-visual{display:none;}
+      .ap-grid{grid-template-columns:1fr;}
+      .ap-visual{display:none;}
+      .services-intro{flex-direction:column;align-items:flex-start;}
+      .services-grid{grid-template-columns:1fr;}
+      .form-layout{grid-template-columns:1fr;}
+      .form-left{position:relative;top:0;}
+      .form-right{padding:28px;}
+      .form-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
+      .footer-bottom{flex-direction:column;gap:14px;text-align:center;}
+      section{padding:70px 4%;}
+    }
+    @media(max-width:600px){
+      .footer-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">
+    <div class="nav-logo-icon">RB</div>
+    <div>
+      <div class="nav-logo-name">RB Consulting</div>
+      <div class="nav-logo-sub">Group</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#accueil" class="active">Accueil</a></li>
+    <li><a href="#avant-propos">Avant-propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#formulaire" class="nav-cta">Réserver une formation</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#accueil" onclick="closeMobile()">🏠 Accueil</a>
+  <a href="#avant-propos" onclick="closeMobile()">📖 Avant-propos</a>
+  <a href="#services" onclick="closeMobile()">💼 Services</a>
+  <a href="#formulaire" onclick="closeMobile()" style="color:var(--navy3);font-weight:600;">📋 Réserver une formation</a>
+</div>
+
+<!-- HERO -->
+<section id="accueil" style="padding:0;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-container">
+    <div>
+      <div class="hero-badge"><i class="fa fa-star" style="font-size:9px;"></i> Excellence &amp; Expertise</div>
+      <h1 class="hero-title">Votre partenaire<span>Financier &amp; Formation</span></h1>
+      <p class="hero-subtitle">RB Consulting Group accompagne les entreprises et les professionnels vers la réussite grâce à des solutions comptables, financières et des formations sur mesure.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary"><i class="fa fa-briefcase"></i> Nos services</a>
+        <a href="#formulaire" class="btn-outline">Réserver une formation</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-number">+200</div><div class="stat-label">Clients accompagnés</div></div>
+        <div><div class="stat-number">10+</div><div class="stat-label">Années d'expertise</div></div>
+        <div><div class="stat-number">98%</div><div class="stat-label">Satisfaction client</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hero-card-label">Nos domaines d'expertise</div>
+        <ul class="hero-services-list">
+          <li><div class="svc-icon"><i class="fa fa-chart-line"></i></div>Comptabilité &amp; Finance d'entreprise</li>
+          <li><div class="svc-icon"><i class="fa fa-graduation-cap"></i></div>Formations professionnelles certifiées</li>
+          <li><div class="svc-icon"><i class="fa fa-file-invoice-dollar"></i></div>Audit &amp; Contrôle de gestion</li>
+          <li><div class="svc-icon"><i class="fa fa-users"></i></div>Coaching &amp; Accompagnement</li>
+          <li><div class="svc-icon"><i class="fa fa-lightbulb"></i></div>Conseil stratégique</li>
+        </ul>
+      </div>
+      <div class="hero-card-float">
+        <div class="float-icon"><i class="fa fa-award"></i></div>
+        <div><div class="float-label">Certification</div><div class="float-val">Certifié ✓</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT-PROPOS -->
+<section id="avant-propos">
+  <div class="section-container">
+    <div class="ap-grid">
+      <div class="ap-visual reveal">
+        <div class="ap-img-main">
+          <div class="ap-img-pattern"></div>
+          <div class="ap-img-content">
+            <i class="fa fa-building-columns ap-img-icon"></i>
+            <p class="ap-img-quote">"Nous transformons votre vision en résultats concrets grâce à notre expertise."</p>
+          </div>
+        </div>
+        <div class="ap-float">
+          <div class="ap-float-num">+200</div>
+          <div class="ap-float-text">Entreprises accompagnées<br>avec succès</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-badge reveal"><i class="fa fa-info-circle"></i> Avant-propos</div>
+        <h2 class="section-title reveal d1">Qui sommes-<span>nous ?</span></h2>
+        <div class="divider reveal d1"></div>
+        <p class="section-desc reveal d2">RB Consulting Group est un cabinet de conseil spécialisé en comptabilité, finance d'entreprise et formation professionnelle. Fondé sur des valeurs d'excellence, d'intégrité et de performance, nous accompagnons nos clients dans leur développement.</p>
+        <p class="section-desc reveal d2" style="margin-top:16px;">Notre équipe d'experts certifiés met son savoir-faire au service des entreprises de toutes tailles pour leur permettre de prendre les meilleures décisions stratégiques et financières.</p>
+        <div class="ap-values">
+          <div class="ap-value reveal d2"><div class="ap-value-icon"><i class="fa fa-shield-halved"></i></div><div><div class="ap-value-title">Confiance &amp; Intégrité</div><div class="ap-value-desc">Relations durables fondées sur la transparence et la rigueur professionnelle.</div></div></div>
+          <div class="ap-value reveal d3"><div class="ap-value-icon"><i class="fa fa-rocket"></i></div><div><div class="ap-value-title">Innovation &amp; Expertise</div><div class="ap-value-desc">Approches modernes et solutions adaptées aux défis d'aujourd'hui et de demain.</div></div></div>
+          <div class="ap-value reveal d4"><div class="ap-value-icon"><i class="fa fa-handshake"></i></div><div><div class="ap-value-title">Engagement Client</div><div class="ap-value-desc">Votre succès est notre priorité. Nous sommes à vos côtés à chaque étape.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-container">
+    <div class="services-intro">
+      <div>
+        <div class="section-badge reveal"><i class="fa fa-briefcase"></i> Nos Services</div>
+        <h2 class="section-title reveal d1">Ce que nous <span>proposons</span></h2>
+        <div class="divider reveal d1"></div>
+        <p class="section-desc reveal d2">Des services professionnels sur mesure pour répondre aux besoins spécifiques de chaque entreprise.</p>
+      </div>
+      <a href="#formulaire" class="btn-primary reveal d2" style="white-space:nowrap;"><i class="fa fa-calendar-check"></i> Réserver une formation</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card featured reveal">
+        <div class="service-card-icon"><i class="fa fa-chart-pie"></i></div>
+        <div class="service-card-title">Comptabilité &amp; Finance</div>
+        <div class="service-card-desc">Un accompagnement complet pour la gestion financière et comptable de votre entreprise, avec des experts certifiés.</div>
+        <ul class="service-card-items">
+          <li>Tenue de comptabilité générale</li>
+          <li>Gestion de trésorerie &amp; budgets</li>
+          <li>Établissement des états financiers</li>
+          <li>Audit interne &amp; contrôle de gestion</li>
+          <li>Déclarations fiscales &amp; sociales</li>
+          <li>Conseil en optimisation fiscale</li>
+        </ul>
+        <a href="#formulaire" class="service-card-link">En savoir plus <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-card-icon"><i class="fa fa-graduation-cap"></i></div>
+        <div class="service-card-title">Formation Professionnelle</div>
+        <div class="service-card-desc">Des formations certifiantes et adaptées aux besoins de vos équipes, dispensées par des formateurs experts.</div>
+        <ul class="service-card-items">
+          <li>Formations comptabilité &amp; finance</li>
+          <li>Gestion d'entreprise &amp; management</li>
+          <li>Logiciels comptables (Sage, ERP…)</li>
+          <li>Fiscalité &amp; droit des affaires</li>
+          <li>Leadership &amp; développement personnel</li>
+          <li>Formations sur mesure intra/inter</li>
+        </ul>
+        <a href="#formulaire" class="service-card-link">Réserver <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section id="formulaire">
+  <div class="form-bg"></div>
+  <div class="section-container">
+    <div class="form-layout">
+      <div class="form-left">
+        <div class="section-badge reveal"><i class="fa fa-calendar-alt"></i> Réservation</div>
+        <h2 class="section-title reveal d1">Réserver une <span>formation</span></h2>
+        <div class="divider reveal d1"></div>
+        <p class="section-desc reveal d2">Remplissez le formulaire et notre équipe vous recontactera dans les 24h pour confirmer votre réservation et personnaliser votre parcours.</p>
+        <div class="form-contact-cards">
+          <div class="contact-card reveal d2"><div class="contact-card-icon"><i class="fa fa-phone"></i></div><div><div class="contact-card-label">Téléphone</div><div class="contact-card-value">+33 (0) 7 44 87 67 09</div></div></div>
+          <div class="contact-card reveal d3"><div class="contact-card-icon"><i class="fa fa-envelope"></i></div><div><div class="contact-card-label">Email</div><div class="contact-card-value">contact@rb-consulting-group.com</div></div></div>
+          <div class="contact-card reveal d4"><div class="contact-card-icon"><i class="fa fa-clock"></i></div><div><div class="contact-card-label">Délai de réponse</div><div class="contact-card-value">Sous 24h ouvrées</div></div></div>
+        </div>
+      </div>
+      <div class="form-right reveal d1">
+        <div class="form-title">Demande de réservation</div>
+        <p class="form-subtitle">Tous les champs marqués d'un * sont obligatoires.</p>
+        <div id="formContent">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Nom complet *</label><input type="text" class="form-input" id="f_nom" placeholder="Jean Dupont"/></div>
+            <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="f_email" placeholder="jean@exemple.com"/></div>
+            <div class="form-group"><label class="form-label">Téléphone *</label><input type="tel" class="form-input" id="f_tel" placeholder="+33 6 00 00 00 00"/></div>
+            <div class="form-group"><label class="form-label">Entreprise</label><input type="text" class="form-input" id="f_entreprise" placeholder="Nom de votre entreprise"/></div>
+            <div class="form-group full">
+              <label class="form-label">Formation souhaitée *</label>
+              <select class="form-select" id="f_formation">
+                <option value="">-- Sélectionnez une formation --</option>
+                <optgroup label="Comptabilité &amp; Finance">
+                  <option>Comptabilité générale (niveau débutant)</option>
+                  <option>Comptabilité générale (niveau avancé)</option>
+                  <option>Gestion de trésorerie &amp; budgets</option>
+                  <option>Fiscalité d'entreprise</option>
+                  <option>Audit &amp; contrôle de gestion</option>
+                  <option>Logiciels comptables (Sage, ERP…)</option>
+                </optgroup>
+                <optgroup label="Formation Professionnelle">
+                  <option>Management &amp; Leadership</option>
+                  <option>Gestion de projet</option>
+                  <option>Développement commercial</option>
+                  <option>Ressources humaines</option>
+                  <option>Formation sur mesure (intra-entreprise)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Date souhaitée *</label><input type="date" class="form-input" id="f_date"/></div>
+            <div class="form-group">
+              <label class="form-label">Nombre de participants</label>
+              <select class="form-select" id="f_participants">
+                <option>1 personne</option><option>2 à 5 personnes</option><option>6 à 10 personnes</option><option>Plus de 10 personnes</option>
+              </select>
+            </div>
+            <div class="form-group full"><label class="form-label">Message / Informations complémentaires</label><textarea class="form-textarea" id="f_message" placeholder="Précisez vos besoins spécifiques, le niveau de vos équipes, vos objectifs…"></textarea></div>
+          </div>
+          <button class="form-submit" onclick="submitForm()"><i class="fa fa-paper-plane"></i> Envoyer ma demande de réservation</button>
+          <p style="font-size:12px;color:var(--gray);text-align:center;margin-top:14px;"><i class="fa fa-lock" style="margin-right:4px;"></i>Vos données sont confidentielles et ne seront jamais partagées.</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon"><i class="fa fa-check"></i></div>
+          <div class="form-success-title">Demande envoyée !</div>
+          <p class="form-success-text">Merci pour votre demande. Notre équipe vous contactera dans les 24h ouvrées pour confirmer votre formation.</p>
+          <br>
+          <button onclick="resetForm()" style="margin-top:10px;padding:12px 28px;border-radius:10px;background:var(--navy);color:white;border:none;cursor:pointer;font-size:14px;font-weight:600;">Faire une nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-icon">RB</div>
+        <div><div class="footer-logo-name">RB Consulting</div><div class="footer-logo-sub">Group</div></div>
+      </div>
+      <p class="footer-desc">Cabinet de conseil spécialisé en comptabilité, finance d'entreprise et formation professionnelle. Votre partenaire de confiance.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#avant-propos">Avant-propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#formulaire">Réserver une formation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Comptabilité générale</a></li>
+        <li><a href="#services">Gestion financière</a></li>
+        <li><a href="#services">Audit &amp; Contrôle</a></li>
+        <li><a href="#services">Formation professionnelle</a></li>
+        <li><a href="#services">Conseil stratégique</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-items">
+        <div class="footer-contact-item"><i class="fa fa-phone"></i><span>+33 (0) 7 44 87 67 09</span></div>
+        <div class="footer-contact-item"><i class="fa fa-phone"></i><span>+216 55 115 126</span></div>
+        <div class="footer-contact-item"><i class="fa fa-envelope"></i><span>contact@rb-consulting-group.com</span></div>
+        <div class="footer-contact-item"><i class="fa fa-location-dot"></i><span>Ezzahra Diamant Center, Bureau 8<br>Ben Arous, Tunisie</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 RB Consulting Group. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-chevron-up"></i></button>
+
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',function(){
+  if(window.scrollY>50)navbar.classList.add('scrolled');else navbar.classList.remove('scrolled');
+  const secs=['accueil','avant-propos','services','formulaire'];let cur='';
+  secs.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-120)cur=id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active');});
+  const st=document.getElementById('scrollTop');
+  if(window.scrollY>400)st.classList.add('visible');else st.classList.remove('visible');
+});
+document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('navMobile').classList.toggle('open');});
+function closeMobile(){document.getElementById('navMobile').classList.remove('open');}
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('f_date').min=today;
+function submitForm(){
+  const nom=document.getElementById('f_nom').value.trim();
+  const email=document.getElementById('f_email').value.trim();
+  const tel=document.getElementById('f_tel').value.trim();
+  const formation=document.getElementById('f_formation').value;
+  const date=document.getElementById('f_date').value;
+  if(!nom||!email||!tel||!formation||!date){alert('Veuillez remplir tous les champs obligatoires (*).'); return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Veuillez entrer une adresse email valide.'); return;}
+  document.getElementById('formContent').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+function resetForm(){
+  ['f_nom','f_email','f_tel','f_entreprise','f_date','f_message'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f_formation').value='';
+  document.getElementById('formContent').style.display='block';
+  document.getElementById('formSuccess').style.display='none';
+}
+</script>
+</body>
+</html>
